@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Bundle of Woodland Twigs -->
+  <path d="M20 74 L98 42" stroke="#6B4423" stroke-width="10" stroke-linecap="round"/>
+  <path d="M20 74 L98 42" stroke="#B7834F" stroke-width="5" stroke-linecap="round"/>
+  <path d="M24 54 L96 76" stroke="#4A2E14" stroke-width="10" stroke-linecap="round"/>
+  <path d="M24 54 L96 76" stroke="#80552F" stroke-width="5" stroke-linecap="round"/>
+  <path d="M18 64 L102 62" stroke="#4A2E14" stroke-width="11" stroke-linecap="round"/>
+  <path d="M18 64 L102 62" stroke="#9B6838" stroke-width="6" stroke-linecap="round"/>
+  <!-- Small branch forks -->
+  <path d="M70 50 L84 30 M44 64 L32 86" stroke="#6B4423" stroke-width="6" stroke-linecap="round"/>
+  <!-- Twine wrap -->
+  <rect x="54" y="49" width="12" height="28" rx="4" fill="#F4C95D" stroke="#4A2E14" stroke-width="2.5"/>
+</svg>

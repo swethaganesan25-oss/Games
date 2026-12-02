@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Carrot top & carrot slice -->
+  <path d="M28 64 L54 44 L68 58 L42 78 Z" fill="#F28529" stroke="#174D32" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M36 58 L42 66 M44 52 L50 60" stroke="#FFF5DC" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+  <path d="M56 46 C62 30 78 24 84 32 C76 42 66 48 56 46 Z" fill="#65B84B" stroke="#174D32" stroke-width="3"/>
+  <path d="M62 50 C76 40 92 42 94 50 C82 56 70 56 62 50 Z" fill="#7AD15D" stroke="#174D32" stroke-width="3"/>
+  <!-- Broccoli floret -->
+  <path d="M64 76 L72 98 L82 96 L78 74 Z" fill="#B7E4C7" stroke="#174D32" stroke-width="3"/>
+  <circle cx="66" cy="70" r="12" fill="#479C35" stroke="#174D32" stroke-width="3"/>
+  <circle cx="80" cy="68" r="13" fill="#65B84B" stroke="#174D32" stroke-width="3"/>
+  <circle cx="72" cy="60" r="11" fill="#7AD15D" stroke="#174D32" stroke-width="3"/>
+  <!-- Cucumber slice -->
+  <circle cx="40" cy="84" r="15" fill="#479C35" stroke="#174D32" stroke-width="3"/>
+  <circle cx="40" cy="84" r="10.5" fill="#B7E4C7"/>
+  <circle cx="37" cy="81" r="1.5" fill="#FFF5DC"/>
+  <circle cx="43" cy="81" r="1.5" fill="#FFF5DC"/>
+  <circle cx="40" cy="88" r="1.5" fill="#FFF5DC"/>
+</svg>

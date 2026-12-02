@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Fresh Grass Clippings Bundle -->
+  <path d="M36 92 C28 66 20 44 18 28 C28 42 38 64 46 92 Z" fill="#479C35" stroke="#174D32" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M48 94 C42 60 40 34 44 18 C52 38 56 64 58 94 Z" fill="#65B84B" stroke="#174D32" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M60 94 C62 60 68 32 76 20 C76 42 74 68 70 94 Z" fill="#7AD15D" stroke="#174D32" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M72 92 C80 68 92 46 102 32 C98 52 90 74 82 92 Z" fill="#65B84B" stroke="#174D32" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M34 90 C50 96 72 96 86 90 C84 100 36 100 34 90 Z" fill="#B7E4C7" stroke="#174D32" stroke-width="3"/>
+  <rect x="42" y="72" width="38" height="8" rx="4" fill="#F4C95D" stroke="#174D32" stroke-width="2.5"/>
+</svg>

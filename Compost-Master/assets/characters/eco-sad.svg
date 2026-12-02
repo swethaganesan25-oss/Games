@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" width="200" height="240">
+  <defs>
+    <linearGradient id="skinS" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE0C2"/>
+      <stop offset="100%" stop-color="#F5C096"/>
+    </linearGradient>
+    <linearGradient id="tunicS" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7AD15D"/>
+      <stop offset="100%" stop-color="#174D32"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="100" cy="224" rx="48" ry="10" fill="#174D32" opacity="0.24"/>
+  <rect x="48" y="114" width="32" height="52" rx="14" fill="#B7834F" stroke="#174D32" stroke-width="4"/>
+  <rect x="76" y="166" width="18" height="38" rx="8" fill="#80552F" stroke="#174D32" stroke-width="3.5"/>
+  <rect x="106" y="166" width="18" height="38" rx="8" fill="#80552F" stroke="#174D32" stroke-width="3.5"/>
+  <path d="M70 200 H97 V214 C97 218 92 220 84 220 H72 C66 220 65 209 70 200 Z" fill="#633D1D" stroke="#174D32" stroke-width="3.5"/>
+  <path d="M103 200 H130 C135 209 134 220 128 220 H116 C108 220 103 218 103 214 Z" fill="#633D1D" stroke="#174D32" stroke-width="3.5"/>
+
+  <!-- Drooping Arms -->
+  <path d="M72 118 C62 138 62 156 66 168" fill="none" stroke="#65B84B" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="67" cy="171" r="10" fill="#B7E4C7" stroke="#174D32" stroke-width="3.5"/>
+  <path d="M128 118 C138 138 138 156 134 168" fill="none" stroke="#65B84B" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="133" cy="171" r="10" fill="#B7E4C7" stroke="#174D32" stroke-width="3.5"/>
+
+  <path d="M70 112 C70 102 130 102 130 112 L136 168 C136 174 64 174 64 168 Z" fill="url(#tunicS)" stroke="#174D32" stroke-width="4"/>
+  <path d="M80 108 L100 126 L120 108" fill="#B7E4C7" stroke="#174D32" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="67" y="146" width="66" height="11" rx="4" fill="#80552F" stroke="#174D32" stroke-width="3"/>
+  <rect x="92" y="144" width="16" height="15" rx="4" fill="#F4C95D" stroke="#174D32" stroke-width="3"/>
+
+  <!-- Head slightly lowered -->
+  <circle cx="100" cy="70" r="36" fill="url(#skinS)" stroke="#174D32" stroke-width="4"/>
+  <path d="M62 66 C62 34 138 34 138 66 C128 51 112 48 100 50 C88 48 72 51 62 66 Z" fill="#5E3A1E" stroke="#174D32" stroke-width="3.5"/>
+  <path d="M74 50 C80 34 120 34 126 50 Z" fill="#65B84B" stroke="#174D32" stroke-width="3.5"/>
+  <!-- Drooped leaf -->
+  <path d="M100 36 C86 28 74 34 72 42 C84 44 94 42 100 36 Z" fill="#65B84B" stroke="#174D32" stroke-width="3"/>
+  <path d="M100 36 C114 28 126 34 128 42 C116 44 106 42 100 36 Z" fill="#B7E4C7" stroke="#174D32" stroke-width="3"/>
+
+  <!-- Worried/Sad Eyes & Frown -->
+  <path d="M77 62 L91 58" stroke="#174D32" stroke-width="3" stroke-linecap="round"/>
+  <path d="M123 62 L109 58" stroke="#174D32" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="86" cy="72" rx="6" ry="7" fill="#174D32"/>
+  <ellipse cx="114" cy="72" rx="6" ry="7" fill="#174D32"/>
+  <circle cx="84" cy="70" r="2.2" fill="#FFFFFF"/>
+  <circle cx="112" cy="70" r="2.2" fill="#FFFFFF"/>
+  <path d="M89 88 Q100 79 111 88" fill="none" stroke="#174D32" stroke-width="3.2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Fresh Vibrant Leaves -->
+  <g transform="rotate(-18 55 65)">
+    <path d="M26 84 C20 48 48 22 86 24 C84 62 58 88 26 84 Z" fill="#65B84B" stroke="#174D32" stroke-width="3.5"/>
+    <path d="M26 84 Q54 54 82 28" fill="none" stroke="#B7E4C7" stroke-width="3" stroke-linecap="round"/>
+    <path d="M46 64 L40 50 M60 50 L54 38 M52 58 L68 58" fill="none" stroke="#B7E4C7" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(22,18) rotate(22 50 55)">
+    <path d="M26 76 C22 50 44 30 74 32 C72 60 52 80 26 76 Z" fill="#7AD15D" stroke="#174D32" stroke-width="3.2"/>
+    <path d="M26 76 Q48 54 70 35" fill="none" stroke="#FFF5DC" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+  </g>
+  <circle cx="42" cy="40" r="4" fill="#FFF5DC" opacity="0.8"/>
+</svg>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Compost Master — Nature Sorting Arcade</title>
+  <link rel="icon" type="image/svg+xml" href="assets/ui/eco-badge.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <!-- Full-stage Interactive 2D Nature Canvas -->
+    <canvas id="game-canvas" aria-label="Compost Master Game Canvas"></canvas>
+
+    <!-- Gameplay HUD (Visible during PLAYING & PAUSED) -->
+    <header id="hud" class="hud hidden" aria-live="polite">
+      <div class="hud-group hud-left">
+        <div class="hud-pill level-pill">
+          <img src="assets/ui/eco-badge.svg" alt="" class="pill-icon" />
+          <div class="pill-text">
+            <span class="pill-label">LEVEL</span>
+            <strong id="hud-level">1 · Garden</strong>
+          </div>
+        </div>
+
+        <div class="hud-pill score-pill">
+          <div class="pill-text">
+            <span class="pill-label">SCORE</span>
+            <strong id="hud-score">0</strong>
+          </div>
+        </div>
+
+        <div id="hud-combo-badge" class="combo-badge hidden">
+          <span id="hud-combo-text">x2 STREAK!</span>
+        </div>
+      </div>
+
+      <div class="hud-group hud-center">
+        <div class="progress-card">
+          <div class="progress-header">
+            <span class="pill-label">SORTED</span>
+            <strong id="hud-sorted">0 / 10</strong>
+          </div>
+          <div class="progress-track">
+            <div id="hud-progress-fill" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-group hud-right">
+        <div id="hud-timer-pill" class="hud-pill timer-pill">
+          <div class="pill-text">
+            <span class="pill-label">TIME</span>
+            <strong id="hud-timer">Relaxed</strong>
+          </div>
+        </div>
+
+        <button id="btn-hud-sound" class="icon-btn" type="button" title="Toggle Sound" aria-label="Toggle Sound">
+          <img id="hud-sound-icon" src="assets/ui/sound-on.svg" alt="Sound On" />
+        </button>
+
+        <button id="btn-pause" class="icon-btn pause-btn" type="button" title="Pause Game (P)" aria-label="Pause Game">
+          <span class="pause-bars" aria-hidden="true"><span></span><span></span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Feedback Toast Banner -->
+    <div id="feedback-toast" class="feedback-toast hidden" role="status"></div>
+
+    <!-- MAIN MENU -->
+    <section id="screen-menu" class="screen-overlay active" aria-label="Main Menu">
+      <div class="menu-card">
+        <div class="menu-logo-wrap">
+          <img src="assets/ui/logo.svg" alt="Compost Master" class="menu-logo" />
+          <p class="menu-tagline">Sort nature's gifts with Eco and turn waste into living soil!</p>
+        </div>
+
+        <div class="menu-showcase">
+          <div class="eco-spotlight">
+            <img src="assets/characters/eco-idle.svg" alt="Eco the Environmental Guardian" class="eco-portrait float-anim" />
+            <span class="eco-name-tag">ECO · Nature Guardian</span>
+          </div>
+
+          <nav class="menu-buttons" aria-label="Main Navigation">
+            <button id="btn-play" class="btn btn-primary btn-lg" type="button">
+              <span class="btn-shine"></span>
+              <span>PLAY</span>
+            </button>
+            <button id="btn-level-select" class="btn btn-secondary" type="button">
+              <span>LEVEL SELECT</span>
+            </button>
+            <button id="btn-how-to-play" class="btn btn-cream" type="button">
+              <span>HOW TO PLAY</span>
+            </button>
+            <button id="btn-menu-sound" class="btn btn-sound" type="button">
+              <img id="menu-sound-icon" src="assets/ui/sound-on.svg" alt="" class="btn-icon" />
+              <span id="menu-sound-label">SOUND: ON</span>
+            </button>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEVEL SELECT -->
+    <section id="screen-level-select" class="screen-overlay hidden" aria-label="Level Select">
+      <div class="modal-card wide-card">
+        <div class="modal-header">
+          <h2>CHOOSE YOUR STAGE</h2>
+          <p class="modal-subtitle">Complete Level 1 to unlock the shifting forest challenge!</p>
+        </div>
+
+        <div class="level-grid">
+          <article id="card-level-1" class="level-card unlocked">
+            <div class="level-badge">LEVEL 1 · EASY</div>
+            <div class="level-preview level1-preview">
+              <img src="assets/compost-bins/bin-green.svg" alt="" />
+              <img src="assets/materials/veggie-scraps.svg" alt="" />
+              <img src="assets/compost-bins/bin-finished.svg" alt="" />
+            </div>
+            <h3>The Beginner's Garden</h3>
+            <p>A sunny woodland clearing. Learn all three compost stages at your own pace by sorting 10 organic materials.</p>
+            <div class="level-meta">
+              <div class="level-stars" id="stars-level-1"></div>
+              <span class="best-score" id="best-level-1">Best: —</span>
+            </div>
+            <button class="btn btn-primary play-level-btn" data-level="1" type="button">PLAY LEVEL 1</button>
+          </article>
+
+          <article id="card-level-2" class="level-card locked">
+            <div class="level-badge">LEVEL 2 · MEDIUM</div>
+            <div class="level-preview level2-preview">
+              <img src="assets/compost-bins/bin-brown.svg" alt="" />
+              <img src="assets/materials/mature-organic-matter.svg" alt="" />
+              <img src="assets/compost-bins/bin-finished.svg" alt="" />
+              <div id="level-2-lock-badge" class="lock-overlay">
+                <span class="lock-icon" aria-hidden="true">🔒</span>
+                <span>Beat Level 1 to Unlock</span>
+              </div>
+            </div>
+            <h3>The Challenge Forest</h3>
+            <p>Shifting compost stations, a 60-second timer, speed bonuses, and 15 randomized organic materials!</p>
+            <div class="level-meta">
+              <div class="level-stars" id="stars-level-2"></div>
+              <span class="best-score" id="best-level-2">Best: —</span>
+            </div>
+            <button id="btn-play-level-2" class="btn btn-secondary play-level-btn" data-level="2" type="button" disabled>LOCKED</button>
+          </article>
+        </div>
+
+        <div class="modal-footer">
+          <button id="btn-levels-back" class="btn btn-cream" type="button">BACK TO MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW TO PLAY -->
+    <section id="screen-how-to-play" class="screen-overlay hidden" aria-label="How To Play">
+      <div class="modal-card wide-card">
+        <div class="modal-header">
+          <h2>HOW TO PLAY</h2>
+          <p class="modal-subtitle">Drag &amp; drop (or press keys <strong>1</strong>, <strong>2</strong>, <strong>3</strong>) to sort each item into its right compost stage!</p>
+        </div>
+
+        <div class="guide-grid">
+          <div class="guide-card guide-green">
+            <img src="assets/compost-bins/bin-green.svg" alt="Green Fresh Bin" class="guide-bin" />
+            <h3>1. GREEN / FRESH</h3>
+            <p>Nitrogen-rich fresh organics:</p>
+            <div class="guide-items">
+              <span><img src="assets/materials/veggie-scraps.svg" alt="" /> Veggie Scraps</span>
+              <span><img src="assets/materials/fruit-peels.svg" alt="" /> Fruit Peels</span>
+              <span><img src="assets/materials/fresh-leaves.svg" alt="" /> Fresh Leaves</span>
+              <span><img src="assets/materials/grass-clippings.svg" alt="" /> Grass Clippings</span>
+            </div>
+          </div>
+
+          <div class="guide-card guide-brown">
+            <img src="assets/compost-bins/bin-brown.svg" alt="Brown Dry Bin" class="guide-bin" />
+            <h3>2. BROWN / DRY</h3>
+            <p>Carbon-rich dry materials:</p>
+            <div class="guide-items">
+              <span><img src="assets/materials/dry-leaves.svg" alt="" /> Dry Leaves</span>
+              <span><img src="assets/materials/twigs.svg" alt="" /> Twigs</span>
+              <span><img src="assets/materials/cardboard.svg" alt="" /> Cardboard</span>
+              <span><img src="assets/materials/sawdust.svg" alt="" /> Sawdust</span>
+            </div>
+          </div>
+
+          <div class="guide-card guide-finished">
+            <img src="assets/compost-bins/bin-finished.svg" alt="Finished Compost Bin" class="guide-bin" />
+            <h3>3. FINISHED COMPOST</h3>
+            <p>Ready-to-use living humus:</p>
+            <div class="guide-items">
+              <span><img src="assets/materials/dark-compost.svg" alt="" /> Dark Rich Compost</span>
+              <span><img src="assets/materials/mature-organic-matter.svg" alt="" /> Mature Matter</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls-strip">
+          <span><strong>Mouse / Touch:</strong> Drag material onto a bin</span>
+          <span><strong>Keyboard:</strong> Keys 1, 2, 3 to sort · P / Esc to pause</span>
+        </div>
+
+        <div class="modal-footer">
+          <button id="btn-howto-back" class="btn btn-primary" type="button">GOT IT!</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAUSE MENU -->
+    <section id="screen-pause" class="screen-overlay hidden" aria-label="Paused">
+      <div class="modal-card compact-card">
+        <div class="modal-header">
+          <h2>GAME PAUSED</h2>
+          <p class="modal-subtitle">Take a breath of fresh forest air!</p>
+        </div>
+        <div class="stack-buttons">
+          <button id="btn-resume" class="btn btn-primary" type="button">RESUME</button>
+          <button id="btn-restart-pause" class="btn btn-secondary" type="button">RESTART LEVEL</button>
+          <button id="btn-pause-sound" class="btn btn-sound" type="button">
+            <img id="pause-sound-icon" src="assets/ui/sound-on.svg" alt="" class="btn-icon" />
+            <span id="pause-sound-label">SOUND: ON</span>
+          </button>
+          <button id="btn-pause-menu" class="btn btn-cream" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VICTORY SCREEN -->
+    <section id="screen-victory" class="screen-overlay hidden" aria-label="Victory">
+      <div class="modal-card compact-card victory-card">
+        <div class="victory-banner">YOU WIN!</div>
+        <img src="assets/characters/eco-happy.svg" alt="Eco celebrating" class="result-eco bounce-anim" />
+        <div id="victory-stars" class="stars-row" aria-label="Stars earned"></div>
+        <p id="victory-subtitle" class="result-subtitle">The garden is thriving thanks to you!</p>
+
+        <div class="stats-box">
+          <div class="stat-item">
+            <span>FINAL SCORE</span>
+            <strong id="victory-score">0</strong>
+          </div>
+          <div class="stat-item">
+            <span>SORTED</span>
+            <strong id="victory-sorted">10 / 10</strong>
+          </div>
+          <div class="stat-item">
+            <span>BEST STREAK</span>
+            <strong id="victory-streak">x1</strong>
+          </div>
+        </div>
+
+        <div class="stack-buttons">
+          <button id="btn-next-level" class="btn btn-primary" type="button">NEXT LEVEL</button>
+          <button id="btn-replay-victory" class="btn btn-secondary" type="button">REPLAY</button>
+          <button id="btn-menu-victory" class="btn btn-cream" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME OVER SCREEN -->
+    <section id="screen-gameover" class="screen-overlay hidden" aria-label="Game Over">
+      <div class="modal-card compact-card gameover-card">
+        <div class="gameover-banner">TIME'S UP!</div>
+        <img src="assets/characters/eco-sad.svg" alt="Eco looking sad" class="result-eco sway-anim" />
+        <p class="result-subtitle">Almost there! Let's sort faster before the forest dusk settles.</p>
+
+        <div class="stats-box">
+          <div class="stat-item">
+            <span>FINAL SCORE</span>
+            <strong id="gameover-score">0</strong>
+          </div>
+          <div class="stat-item">
+            <span>SORTED</span>
+            <strong id="gameover-sorted">0 / 15</strong>
+          </div>
+        </div>
+
+        <div class="stack-buttons">
+          <button id="btn-retry" class="btn btn-primary" type="button">RETRY</button>
+          <button id="btn-menu-gameover" class="btn btn-cream" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

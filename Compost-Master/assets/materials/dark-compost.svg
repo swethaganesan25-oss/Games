@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Rich Dark Finished Compost -->
+  <path d="M16 86 C20 56 40 36 60 36 C80 36 100 56 104 86 C86 96 34 96 16 86 Z" fill="#462B16" stroke="#1E1108" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M28 80 C34 58 48 46 60 46 C72 46 86 58 92 80" fill="#5D3A1F" opacity="0.75"/>
+  <!-- Rich texture crumbs -->
+  <circle cx="42" cy="68" r="3.5" fill="#2E1B0D"/>
+  <circle cx="64" cy="58" r="3" fill="#2E1B0D"/>
+  <circle cx="76" cy="74" r="3.5" fill="#2E1B0D"/>
+  <circle cx="54" cy="78" r="2.5" fill="#80552F"/>
+  <!-- Nutrient golden sparkles -->
+  <path d="M36 42 L38 47 L43 49 L38 51 L36 56 L34 51 L29 49 L34 47 Z" fill="#F4C95D"/>
+  <path d="M84 44 L86 48 L90 50 L86 52 L84 56 L82 52 L78 50 L82 48 Z" fill="#F4C95D"/>
+  <circle cx="60" cy="30" r="2.5" fill="#B7E4C7"/>
+</svg>
